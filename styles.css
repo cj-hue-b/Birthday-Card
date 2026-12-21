@@ -1,0 +1,455 @@
+:root {
+  --cream: #fffaf5;
+  --blush: #f7dbe2;
+  --pink: #df9bb1;
+  --deep-pink: #ba6e8a;
+  --lilac: #bda5c8;
+  --ink: #4a3542;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    linear-gradient(145deg, #d9c6dc 0%, #efd2dc 48%, #f8e5d9 100%);
+  background-size: 38px 38px, 100% 100%;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  perspective: 1800px;
+  overflow: hidden;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  max-width: 700px;
+  max-height: 700px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(255, 255, 255, 0.08),
+    0 0 0 68px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(1px);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  width: 82px;
+  height: 82px;
+  left: 28px;
+  bottom: 12px;
+}
+
+.cloud::after {
+  width: 110px;
+  height: 110px;
+  right: 12px;
+  bottom: 4px;
+}
+
+.cloud-one {
+  left: -45px;
+  top: 12%;
+  transform: scale(1.2);
+}
+
+.cloud-two {
+  right: -70px;
+  top: 22%;
+  transform: scale(0.9);
+}
+
+.cloud-three {
+  left: 8%;
+  bottom: 5%;
+  transform: scale(0.75);
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.5px);
+  background-position: 20px 30px, 60px 70px;
+  background-size: 130px 130px, 170px 170px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(720px, calc(100vw - 40px));
+  height: min(580px, calc(100vh - 110px));
+  min-height: 460px;
+  transform-style: preserve-3d;
+}
+
+.card-cover,
+.card-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow: 0 26px 70px rgba(74, 53, 66, 0.24);
+}
+
+.card-cover {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 10px solid rgba(255, 255, 255, 0.62);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.26), transparent 40%),
+    linear-gradient(145deg, #ecc8d3 0%, #c6add0 100%);
+  cursor: pointer;
+  transform-origin: left center;
+  transition: transform 1.15s cubic-bezier(.62,.04,.22,1), filter .4s ease;
+  backface-visibility: hidden;
+}
+
+.card-cover::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 14px;
+}
+
+.card-cover::after {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+  letter-spacing: 12px;
+  font-size: 10px;
+}
+
+.card.open .card-cover {
+  transform: rotateY(-155deg);
+  filter: brightness(.92);
+  pointer-events: none;
+}
+
+.cover-stars {
+  position: absolute;
+  top: 74px;
+  right: 82px;
+  color: white;
+  font-size: 32px;
+  filter: drop-shadow(0 3px 12px rgba(255,255,255,.7));
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  transform: translateY(25px);
+}
+
+.eyebrow,
+.tiny-note {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cover-content h1 {
+  margin: 0;
+  font-family: "Italiana", serif;
+  font-size: clamp(52px, 8vw, 82px);
+  font-weight: 400;
+  line-height: .92;
+  color: white;
+  text-shadow: 0 5px 24px rgba(122, 82, 112, 0.16);
+}
+
+.name {
+  margin: 4px 0 22px;
+  font-family: "Parisienne", cursive;
+  font-size: clamp(64px, 10vw, 96px);
+  line-height: 1;
+  color: #fff8fb;
+  transform: rotate(-4deg);
+  text-shadow: 0 5px 18px rgba(122, 82, 112, 0.15);
+}
+
+.open-hint {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 15px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 999px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+}
+
+.pony-tail {
+  position: absolute;
+  left: 48px;
+  bottom: 34px;
+  width: 160px;
+  height: 210px;
+  opacity: .14;
+  transform: rotate(-18deg);
+}
+
+.ponytail-bubble {
+  position: absolute;
+  border: 18px solid white;
+  border-radius: 50%;
+}
+
+.bubble-one {
+  width: 130px;
+  height: 130px;
+  left: 20px;
+  top: 0;
+}
+
+.bubble-two {
+  width: 100px;
+  height: 100px;
+  left: 0;
+  top: 92px;
+}
+
+.bubble-three {
+  width: 78px;
+  height: 78px;
+  left: 50px;
+  top: 132px;
+}
+
+.card-inside {
+  display: grid;
+  place-items: center;
+  padding: 36px;
+  border: 10px solid rgba(255, 255, 255, 0.76);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.95), transparent 38%),
+    linear-gradient(145deg, #fffaf7 0%, #fbf0f3 100%);
+  text-align: center;
+  opacity: 0;
+  transform: scale(.96);
+  transition: opacity .5s ease .55s, transform .8s ease .55s;
+}
+
+.card.open .card-inside {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.inside-content {
+  position: relative;
+  max-width: 520px;
+  padding: 24px 42px 20px;
+  border: 1px solid var(--blush);
+  border-radius: 50% 50% 12px 12px / 22% 22% 12px 12px;
+}
+
+.inside-content h2 {
+  margin: 0;
+  font-family: "Parisienne", cursive;
+  font-size: clamp(48px, 7vw, 74px);
+  line-height: .92;
+  font-weight: 400;
+  color: var(--deep-pink);
+}
+
+.birthday-crown {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto;
+  border-radius: 50%;
+  background: #f4d9e1;
+  color: white;
+  font-size: 28px;
+  box-shadow: 0 8px 20px rgba(186, 110, 138, .12);
+}
+
+.message {
+  max-width: 430px;
+  margin: 10px auto 16px;
+  font-family: "Italiana", serif;
+  font-size: clamp(17px, 2.2vw, 22px);
+  line-height: 1.55;
+}
+
+.wish {
+  margin: 0;
+  color: var(--deep-pink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.signoff {
+  margin: 17px 0 0;
+  font-family: "Parisienne", cursive;
+  font-size: 25px;
+}
+
+.signoff span {
+  color: var(--pink);
+}
+
+.music-button {
+  position: fixed;
+  z-index: 10;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 999px;
+  padding: 10px 14px 10px 10px;
+  color: white;
+  background: rgba(94, 67, 88, .42);
+  box-shadow: 0 10px 30px rgba(74,53,66,.12);
+  backdrop-filter: blur(12px);
+  font: 700 11px "DM Sans", sans-serif;
+  cursor: pointer;
+  letter-spacing: .5px;
+}
+
+.music-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  font-size: 15px;
+}
+
+.music-button.playing .music-icon {
+  animation: musicBounce .8s ease-in-out infinite alternate;
+}
+
+#musicPlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  bottom: -10px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  to { opacity: .35; }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.18) rotate(8deg); }
+}
+
+@keyframes musicBounce {
+  to { transform: translateY(-3px) rotate(8deg); }
+}
+
+.confetti {
+  position: fixed;
+  z-index: 20;
+  width: 8px;
+  height: 13px;
+  top: -20px;
+  pointer-events: none;
+  animation: confettiFall var(--duration) linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift), 110vh) rotate(720deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 100px);
+    min-height: 520px;
+  }
+
+  .card-cover,
+  .card-inside {
+    border-width: 6px;
+  }
+
+  .cover-content {
+    transform: translateY(10px);
+  }
+
+  .pony-tail {
+    left: -15px;
+  }
+
+  .cover-stars {
+    top: 55px;
+    right: 42px;
+  }
+
+  .inside-content {
+    padding: 28px 18px;
+  }
+
+  .birthday-crown {
+    width: 46px;
+    height: 46px;
+  }
+
+  .music-button {
+    right: 12px;
+    bottom: 12px;
+  }
+}

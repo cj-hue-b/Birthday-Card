@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Aaliyah!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Italiana&family=Parisienne&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
+      <div class="sparkles" aria-hidden="true"></div>
+
+      <section class="card" aria-label="Birthday card for Aaliyah">
+        <button class="card-cover" id="openCard" type="button" aria-label="Open birthday card">
+          <span class="cover-stars">✦</span>
+          <div class="pony-tail" aria-hidden="true">
+            <span class="ponytail-bubble bubble-one"></span>
+            <span class="ponytail-bubble bubble-two"></span>
+            <span class="ponytail-bubble bubble-three"></span>
+          </div>
+          <div class="cover-content">
+            <p class="eyebrow">A birthday </p>
+            <h1>Happy Birthday</h1>
+            <p class="name">Aaliyah</p>
+            <span class="open-hint">Tap to open <b>♡</b></span>
+          </div>
+        </button>
+
+        <article class="card-inside">
+          <div class="inside-content">
+            <p class="tiny-note">For a girl as mean as you</p>
+            <h2>Happy Birthday,<br />Aaliyah!</h2>
+            <div class="birthday-crown" aria-hidden="true">♛</div>
+            <p class="message">
+              Today is all about your smile, black heart,
+              and the magic you bring everywhere you go.
+            </p>
+            <p class="wish">May this next chapter be filled with<br />love, dreams &amp; happiness!</p>
+            <p class="signoff">With a little of  my love <span>♡</span></p>
+          </div>
+        </article>
+      </section>
+
+      <button class="music-button" id="musicButton" type="button" aria-label="Turn birthday music on">
+        <span class="music-icon">♪</span>
+        <span id="musicLabel">Play Santa Tell Me</span>
+      </button>
+
+      <div id="musicPlayer" aria-hidden="true"></div>
+    </main>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
